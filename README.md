@@ -1,6 +1,6 @@
-# DERCODE [DC FORK] - Eclipse/Vitrail
+# Shader Thập Cẩm của hiiro_MC — Iteration 3.2.0
 
-An installable Minecraft Java shaderpack based on [DERCODE DEV 1.3](https://github.com/SyrexSkyLine/DERCODE/releases/tag/DEV), with Eclipse-inspired water, lighting and atmosphere enhancements prepared for native Vulkan through [Vitrail Shaders](https://modrinth.com/mod/vitrail-shaders).
+An installable Minecraft Java shaderpack named **Shader Thập Cẩm của hiiro_MC**. It combines the DERCODE base, Eclipse-inspired visual features and the End Iteration 3.2.0 black-hole environment, prepared for native Vulkan through [Vitrail Shaders](https://modrinth.com/mod/vitrail-shaders).
 
 ## Eclipse-inspired features
 
@@ -12,12 +12,13 @@ An installable Minecraft Java shaderpack based on [DERCODE DEV 1.3](https://gith
 - POTATO/LOW/MEDIUM/HIGH quality profiles that reduce shadow, fog and atmosphere cost first
 - An edge-preserving FXAA pass plus normal-variance shimmer filtering for water and fine geometry
 - Rainbow and eclipse helper functions for Vitrail/DERCODE-compatible shader stages
+- **End Iteration 3.2.0:** procedural black hole, accretion disk, photon ring and gravitational lensing in the End
 
 The Eclipse-specific source is original compatibility code in `lib/Water/EclipseFeatures.glsl`. It does not copy Eclipse source files or assets. Eclipse and Bliss are credited as visual and technical references.
 
 ## Download and install
 
-1. Download `DERCODE-DC-Fork-Eclipse-Vitrail.zip` from the [Releases](https://github.com/tamle001994-boop/DERCODE-DC-Fork-Water-Enhanced/releases) page.
+1. Download `Shader-Thap-Cam-hiiro_MC-Iteration-3.2.0.zip` from the [Releases](https://github.com/tamle001994-boop/DERCODE-DC-Fork-Water-Enhanced/releases) page.
 2. Put the ZIP, without extracting it, in `.minecraft/shaderpacks`.
 3. For Vitrail, switch Minecraft 26.2/26.3 to the Vulkan backend and select the pack in Vitrail's settings screen.
 4. OptiFine/Iris on the OpenGL backend is also supported by the underlying DERCODE shaderpack.

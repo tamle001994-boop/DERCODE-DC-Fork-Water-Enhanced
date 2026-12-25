@@ -76,6 +76,10 @@ float linearizeDepth(float depth, float near, float far) {
 #include "/lib/Head/Uniforms.inc"
 #include "/lib/Head/Noise.inc"
 
+#ifdef IS_END
+    #include "/lib/Atmosphere/EndIteration32.glsl"
+#endif
+
 // Uniforms
 uniform vec3 viewDir;
 uniform vec2 mouseDelta;
@@ -1347,5 +1351,10 @@ void main() {
 
 
         finalData = applyEyeImitation(texcoord, finalData);
+
+        #if defined IS_END && defined END_ITERATION_320
+            float endSceneDepth = texelFetch(depthtex0, texel, 0).x;
+            finalData = applyEndIteration32(texcoord, finalData, endSceneDepth);
+        #endif
     #endif
 }

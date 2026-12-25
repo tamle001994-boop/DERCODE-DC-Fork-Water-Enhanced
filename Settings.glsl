@@ -15,6 +15,20 @@
 #define ECLIPSE_FXAA_QUALITY 2 // [0 1 2 3]
 #define ECLIPSE_SHIMMER_FILTER 1 // [0 1]
 
+//--// End Iteration 3.2.0 //-----------------------------------------------//
+
+#define END_ITERATION_320
+#define END_BLACK_HOLE_ENABLED 1 // [0 1]
+#define END_BLACK_HOLE_SIZE 0.095 // [0.055 0.065 0.075 0.085 0.095 0.105 0.12 0.14 0.16]
+#define END_BLACK_HOLE_INTENSITY 1.25 // [0.25 0.5 0.75 1.0 1.25 1.5 2.0 3.0]
+#define END_ACCRETION_DISK 1 // [0 1]
+#define END_DISK_INCLINATION 0.20 // [0.08 0.12 0.16 0.20 0.24 0.28 0.32 0.38]
+#define END_DISK_ROTATION 0.05 // [-0.20 -0.15 -0.10 -0.05 0.0 0.05 0.10 0.15 0.20]
+#define END_PHOTON_RING 1 // [0 1]
+#define END_GRAVITATIONAL_LENSING 1 // [0 1]
+#define END_BLACK_HOLE_SCREEN_X 0.50 // [0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70]
+#define END_BLACK_HOLE_SCREEN_Y 0.63 // [0.35 0.40 0.45 0.50 0.55 0.60 0.63 0.68 0.72]
+
 //--// GI & AO //-------------------------------------------------------------//
 
 //#define GI_ENABLED // Indirect lighting from sunlight.
