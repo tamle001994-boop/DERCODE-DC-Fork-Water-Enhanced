@@ -34,7 +34,6 @@ vec3 applyEndIteration32(vec2 texcoord, vec3 sceneColor) {
 #else
     vec2 center = vec2(END_BLACK_HOLE_SCREEN_X, END_BLACK_HOLE_SCREEN_Y);
     vec2 centered = texcoord - center;
-    centered.x *= viewWidth / viewHeight;
 
     float distanceFromCenter = length(centered);
     float horizonRadius = END_BLACK_HOLE_SIZE;

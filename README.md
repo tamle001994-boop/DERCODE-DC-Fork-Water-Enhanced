@@ -26,3 +26,9 @@ The Eclipse-specific source is original compatibility code in `lib/Water/Eclipse
 The water-foam enhancement uses DERCODE's optional Physics Oceans integration. Without Physics Oceans, the compatibility code uses the existing DERCODE wave and foam fallbacks. Vitrail translates the OptiFine-format pack and does not require the separate Vulkan shader files.
 
 This is a community fork of DERCODE. Refer to the upstream project for its original notices and credits.
+
+## Cross-host structure
+
+See [CROSS_MOD_COMPATIBILITY.md](CROSS_MOD_COMPATIBILITY.md) for the
+Vitrail/OptiFine/Iris compatibility contract and [build_shaderpack.py](build_shaderpack.py)
+for the standard ZIP layout.

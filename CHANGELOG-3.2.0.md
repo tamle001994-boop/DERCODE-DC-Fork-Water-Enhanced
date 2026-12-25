@@ -20,3 +20,10 @@
 - End overlay no longer samples scene depth or extra colour targets
 - Removed `texture2D`, `gl_FragCoord` and extra texture reads from the End module
 - Preserved accretion disk, photon ring and gravitational-lensing halo
+
+## 3.2.2 cross-host structure
+
+- Added explicit `dimension.properties` mappings
+- Added an automated standard ZIP builder
+- Removed required Iris/SSBO declarations
+- End module now depends only on `texcoord`, scene color and frame time
