@@ -14,3 +14,9 @@
 - OptiFine or Iris on OpenGL
 - Vitrail on Minecraft 26.2/26.3 Vulkan
 - POTATO, LOW, MEDIUM and HIGH profiles
+
+## 3.2.1 compatibility fix
+
+- End overlay no longer samples scene depth or extra colour targets
+- Removed `texture2D`, `gl_FragCoord` and extra texture reads from the End module
+- Preserved accretion disk, photon ring and gravitational-lensing halo

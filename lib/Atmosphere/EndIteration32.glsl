@@ -28,14 +28,10 @@ vec3 endIterationSpectrum(float temperature) {
     return mix(hot, white, smoothstep(0.12, 0.68, temperature));
 }
 
-vec3 applyEndIteration32(vec2 texcoord, vec3 sceneColor, float sceneDepth) {
+vec3 applyEndIteration32(vec2 texcoord, vec3 sceneColor) {
 #if END_BLACK_HOLE_ENABLED == 0
     return sceneColor;
 #else
-    if (sceneDepth < 0.9999) {
-        return sceneColor;
-    }
-
     vec2 center = vec2(END_BLACK_HOLE_SCREEN_X, END_BLACK_HOLE_SCREEN_Y);
     vec2 centered = texcoord - center;
     centered.x *= viewWidth / viewHeight;
@@ -44,26 +40,14 @@ vec3 applyEndIteration32(vec2 texcoord, vec3 sceneColor, float sceneDepth) {
     float horizonRadius = END_BLACK_HOLE_SIZE;
     float outerRadius = horizonRadius * 3.25;
 
-    vec2 lensOffset = vec2(0.0);
-#if END_GRAVITATIONAL_LENSING == 1
-    if (distanceFromCenter > horizonRadius && distanceFromCenter < outerRadius) {
-        float lensStrength = smoothstep(outerRadius, horizonRadius, distanceFromCenter);
-        lensStrength *= lensStrength;
-        lensOffset = normalize(centered + vec2(1e-6)) *
-                     (-horizonRadius * horizonRadius * 0.12 / max(distanceFromCenter, 0.015)) *
-                     lensStrength;
-        lensOffset.x /= viewWidth / viewHeight;
-    }
-#endif
-
-    vec2 distortedCoord = texcoord + lensOffset;
-    vec3 lensedBackground = texture2D(colortex3, clamp(distortedCoord, vec2(0.001), vec2(0.999))).rgb;
-
     vec3 result = sceneColor;
-    if (END_GRAVITATIONAL_LENSING == 1 && distanceFromCenter > horizonRadius && distanceFromCenter < outerRadius) {
-        float lensMix = smoothstep(outerRadius, horizonRadius, distanceFromCenter) * 0.46;
-        result = mix(result, lensedBackground, lensMix);
-    }
+    #if END_GRAVITATIONAL_LENSING == 1
+        if (distanceFromCenter > horizonRadius && distanceFromCenter < outerRadius) {
+            float lensStrength = 1.0 - smoothstep(horizonRadius, outerRadius, distanceFromCenter);
+            vec3 haloTint = vec3(0.16, 0.20, 0.28) * lensStrength;
+            result = mix(result, max(result, haloTint), lensStrength * 0.18);
+        }
+    #endif
 
     float diskAngle = END_DISK_ROTATION;
     float sine = sin(diskAngle);
@@ -119,16 +103,14 @@ vec3 applyEndIteration32(vec2 texcoord, vec3 sceneColor, float sceneDepth) {
     result = max(result, ringColor);
 #endif
 
-    float eventHorizon = smoothstep(horizonRadius + 0.002, horizonRadius - 0.002,
-                                    distanceFromCenter);
+    float eventHorizon = (distanceFromCenter < horizonRadius)
+        ? 1.0
+        : 1.0 - smoothstep(horizonRadius, horizonRadius + 0.002, distanceFromCenter);
     result = mix(result, vec3(0.002, 0.004, 0.012), eventHorizon);
 
     float halo = exp(-max(distanceFromCenter - horizonRadius, 0.0) * 17.0) *
                  smoothstep(outerRadius, horizonRadius, distanceFromCenter);
     result += vec3(0.08, 0.12, 0.20) * halo * END_BLACK_HOLE_INTENSITY * 0.35;
-
-    float noise = endIterationHash21(gl_FragCoord.xy + frameTimeCounter) - 0.5;
-    result += noise * 0.004 * halo;
 
     return max(result, vec3(0.0));
 #endif
